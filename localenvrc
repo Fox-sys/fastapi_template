@@ -1,0 +1,1 @@
+export DB_URL=postgresql+asyncpg://local:local@localhost:6432/local

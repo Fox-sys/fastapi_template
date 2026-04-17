@@ -1,0 +1,8 @@
+.env
+deployment/db-data/
+__pycache__/
+*.pyc
+.venv/
+dist/
+*.egg-info/
+.idea/

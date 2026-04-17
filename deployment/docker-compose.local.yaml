@@ -1,0 +1,18 @@
+services:
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    ports:
+      - "6432:5432"
+    environment:
+      POSTGRES_DB: ${DB_NAME:-local}
+      POSTGRES_USER: ${DB_USER:-local}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local}
+    volumes:
+      - ./db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER:-local} -d ${DB_NAME:-local}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
